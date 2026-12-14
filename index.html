@@ -1093,7 +1093,14 @@ async function analyzeScanWithVision(){
       body:JSON.stringify({imageDataUrl:scanImageDataUrl})
     });
     var payload=await response.json().catch(function(){return {};});
-    if(!response.ok || payload.success===false) throw new Error(payload.error||('Vision service returned HTTP '+response.status));
+    if(!response.ok || payload.success===false) {
+      throw new Error(
+        (payload.error || 'Vision service failed') +
+        '\nHTTP response: ' + response.status +
+        '\nOpenAI status: ' + (payload.status || 'Not provided') +
+        '\nDetails: ' + (payload.details || 'No additional details')
+      );
+    }
     var analysis=payload.analysis||payload.result||payload;
     if(typeof analysis==='string'){
       try{ analysis=JSON.parse(analysis); }catch(e){ throw new Error('The vision service returned unreadable analysis.'); }
