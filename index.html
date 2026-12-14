@@ -948,6 +948,53 @@ function enhanceScanImage(file){
     img.src=source;
   });
 }
+function prepareVisionImage(file){
+  return new Promise(function(resolve,reject){
+    var objectUrl=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var maxSide=2400;
+        var scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        var ctx=canvas.getContext('2d');
+        if(!ctx) throw new Error('Canvas is unavailable in this browser');
+        ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        URL.revokeObjectURL(objectUrl);
+        var qualities=[0.88,0.82,0.76,0.70,0.64];
+        function tryQuality(index){
+          canvas.toBlob(function(blob){
+            if(!blob){ reject(new Error('Could not compress the photo')); return; }
+            // Keep comfortably below the Worker 8 MB JSON-body limit.
+            if(blob.size<=5*1024*1024 || index===qualities.length-1){
+              if(blob.size>5*1024*1024){ reject(new Error('Photo remains too large after compression. Try cropping to the field-book page.')); return; }
+              var reader=new FileReader();
+              reader.onload=function(e){ resolve(String(e.target.result||'')); };
+              reader.onerror=function(){ reject(new Error('Could not read the compressed photo')); };
+              reader.readAsDataURL(blob);
+            }else{
+              // If needed, reduce dimensions as well as JPEG quality.
+              if(index===2 && Math.max(canvas.width,canvas.height)>1800){
+                var ratio=1800/Math.max(canvas.width,canvas.height);
+                var smaller=document.createElement('canvas');
+                smaller.width=Math.round(canvas.width*ratio); smaller.height=Math.round(canvas.height*ratio);
+                smaller.getContext('2d').drawImage(canvas,0,0,smaller.width,smaller.height);
+                canvas=smaller;
+              }
+              tryQuality(index+1);
+            }
+          },'image/jpeg',qualities[index]);
+        }
+        tryQuality(0);
+      }catch(err){ URL.revokeObjectURL(objectUrl); reject(err); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(objectUrl); reject(new Error('Could not open this image')); };
+    img.src=objectUrl;
+  });
+}
 function handleScanFile(input){
   var file=input.files[0]; if(!file) return;
   var status=document.getElementById('scanStatus');
@@ -995,14 +1042,18 @@ function handleScanFile(input){
       status.innerText='Unsupported image format. AI Vision accepts JPG, PNG or WEBP photos.';
       return;
     }
-    var originalReader=new FileReader();
-    originalReader.onload=function(ev){
-      scanImageDataUrl=String(ev.target.result||'');
+    // Prepare a compressed analysis copy. Base64 adds roughly 33% overhead, so
+    // a 7.05 MB phone photo can exceed the Worker request limit even before JSON overhead.
+    prepareVisionImage(file).then(function(dataUrl){
+      scanImageDataUrl=dataUrl;
+      var approxMB=(dataUrl.length*0.75/1024/1024).toFixed(2);
       if(visionBtn) visionBtn.disabled=!scanImageDataUrl;
-      if(visionMeta) visionMeta.innerText=scanImageDataUrl?'Original photo ready for AI Vision.':'Could not prepare original photo.';
-    };
-    originalReader.onerror=function(){ status.innerText='Could not read the original image for AI Vision.'; };
-    originalReader.readAsDataURL(file);
+      if(visionMeta) visionMeta.innerText=scanImageDataUrl?'Compressed analysis copy ready ('+approxMB+' MB). Original photo remains available in the preview.':'Could not prepare photo for AI Vision.';
+    }).catch(function(err){
+      scanImageDataUrl='';
+      if(visionBtn) visionBtn.disabled=true;
+      if(status) status.innerText='AI Vision image preparation failed: '+err.message+'. You can still use OCR/manual review.';
+    });
     var url=URL.createObjectURL(file);
     preview.src=url; preview.style.display='block';
     status.innerText="Reading visible text only. AI Vision can also inspect the original photo using the button below. Keep this page open.";
@@ -1033,8 +1084,8 @@ async function analyzeScanWithVision(){
   var meta=document.getElementById('scanVisionMeta');
   if(!scanImageDataUrl){ alert('Please upload or take a JPG, PNG or WEBP photo first.'); return; }
   if(button) button.disabled=true;
-  if(status) status.innerText='Sending the original photo for AI Vision analysis. Please wait...';
-  if(meta) meta.innerText='AI Vision is examining the image layout. No calculations will be performed.';
+  if(status) status.innerText='Sending the compressed photo for AI Vision analysis. Please wait...';
+  if(meta) meta.innerText='AI Vision is examining the compressed analysis copy. The original photo is unchanged. No calculations will be performed.';
   try{
     var response=await fetch(SCAN_VISION_ENDPOINT,{
       method:'POST',
