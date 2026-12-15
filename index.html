@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#102a43">
 <meta name="application-name" content="Smart Survey Assistant™">
 <!-- Google Analytics 4: Smart Survey Assistant V2 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5NJSH5G9HE"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL5MZT7XLX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', 'G-5NJSH5G9HE');
+  gtag('config', 'G-KL5MZT7XLX');
 </script>
 <meta name="description" content="Smart Survey Assistant™ is a survey intelligence platform for field records, levelling, traverse computations and surveying workflows.">
 <link rel="manifest" href="manifest.json">
@@ -437,25 +437,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 
 <!-- FEEDBACK -->
 <div id="panelFEEDBACK" style="display:none">
-<div class="card"><h2 style="margin:0"> Website Feedback <button class="sec" onclick="show('MENU')">← Main Menu</button></h2>
-<p class="small">Tell us what works, what is confusing, and which surveying tools should come in Version 2.</p></div>
-<div class="card">
-<h3 style="margin-top:0">How is the website working for you?</h3>
-<div class="feedbackGrid" id="feedbackRating">
-<button type="button" class="feedbackChoice" onclick="selectFeedbackRating(this,'Working well')"> Working well</button>
-<button type="button" class="feedbackChoice" onclick="selectFeedbackRating(this,'Needs improvement')"> Needs improvement</button>
-<button type="button" class="feedbackChoice" onclick="selectFeedbackRating(this,'Not working')"> Not working</button>
-</div>
-<label><b>Your name or nickname (optional)</b></label><br>
-<input id="feedbackName" class="top" style="width:100%;margin:6px 0 12px" placeholder="e.g. Alex">
-<label><b>What should be fixed or improved?</b></label><br>
-<textarea id="feedbackText" placeholder="Tell us what worked, what failed, or what was difficult to use."></textarea><br><br>
-<label><b>What would you like in Version 2?</b></label><br>
-<textarea id="feedbackWant" placeholder="Example: better field-book scanning, step-by-step traverse, photo table extraction, iPhone support..."></textarea><br><br>
-<button class="action" onclick="submitFeedback()"> Submit Feedback</button>
-<button class="sec" onclick="copyFeedback()"> Copy Feedback</button>
-<div id="feedbackStatus" class="small" style="margin-top:10px"></div>
-</div>
+  <div class="card">
+    <h2 style="margin:0">Website Feedback <button class="sec" onclick="show('MENU')">← Main Menu</button></h2>
+    <p class="small">Help improve Smart Survey Assistant™. Send your feedback through our official feedback form.</p>
+  </div>
+  <div class="card" style="text-align:center;padding:24px">
+    <h3 style="margin-top:0">Share your experience</h3>
+    <p class="small">Tell us which tools you used, what worked well, and what should be improved. Your response will be collected through our feedback form.</p>
+    <a class="action" href="https://docs.google.com/forms/d/e/1FAIpQLSfuTMxZyvdnVkpwIQwMY7nFZzLI_GtgoTznMh5T3_YUoODi1w/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Open Feedback Form ↗</a>
+    <p class="small" style="margin-top:14px">After submitting, your feedback will be available in the platform owner's response spreadsheet.</p>
+  </div>
 </div>
 
 <!-- AI -->
