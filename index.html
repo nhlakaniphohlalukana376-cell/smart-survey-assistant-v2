@@ -9,15 +9,39 @@
 <meta name="theme-color" content="#102a43">
 <meta name="application-name" content="Smart Survey Assistant™">
 <!-- Google Analytics 4: Smart Survey Assistant V2 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL5MZT7XLX"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5NJSH5G9HE"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', 'G-KL5MZT7XLX');
+  gtag('config', 'G-5NJSH5G9HE');
 </script>
-<meta name="description" content="Smart Survey Assistant™ is a survey intelligence platform for field records, levelling, traverse computations and surveying workflows.">
+<meta name="description" content="Smart Survey Intelligence for civil engineering students and surveyors. Explore levelling calculators, HI and Rise & Fall methods, field-book review, traverse computations and surveying practice.">
+<meta name="keywords" content="surveying calculator, levelling calculator, height of instrument, rise and fall method, surveying field book, civil engineering surveying, traverse calculation, survey assistant">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Survey Intelligence">
+<meta property="og:title" content="Smart Survey Assistant™ | Survey Intelligence Platform">
+<meta property="og:description" content="Practical surveying tools for levelling, field-book review, traverse computations and civil engineering surveying practice.">
+<meta property="og:url" content="https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Smart Survey Assistant™ | Survey Intelligence Platform">
+<meta name="twitter:description" content="Surveying calculators, levelling tools and field-book review in one platform.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Smart Survey Assistant",
+  "alternateName": "Smart Survey Intelligence",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "url": "https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/",
+  "description": "A web-based surveying learning and calculation platform featuring levelling methods, field-book review and traverse computations.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ZAR"}
+}
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Smart Survey Assistant™ | Survey Intelligence Platform</title>
@@ -1478,11 +1502,18 @@ function removeScanRow(index){
 function askAIFromReviewedTable(){
   var host=document.getElementById('scanRowsTable'); if(!host) return;
   host.querySelectorAll('[data-scan]').forEach(function(el){var i=Number(el.getAttribute('data-i')),key=el.getAttribute('data-scan'); if(scanExtractRows[i]) scanExtractRows[i][key]=el.value.trim();});
-  var incomplete=scanExtractRows.filter(function(r){return r.type==='REVIEW'||!r.station||!r.reading||!Number.isFinite(Number(r.reading))||Number(r.reading)<0;});
+  // Station names and chainages may legitimately be absent in some field-book layouts.
+  // Require only a confirmed observation type and a valid non-negative numeric reading.
+  var incomplete=scanExtractRows.filter(function(r){
+    var type=String(r.type||'').trim().toUpperCase();
+    var reading=String(r.reading==null?'':r.reading).trim();
+    return ['BS','IS','FS'].indexOf(type)===-1 || reading==='' ||
+      !Number.isFinite(Number(reading)) || Number(reading)<0;
+  });
   if(!scanExtractRows.length){ alert('No rows have been extracted. Check the image and enter the field-book rows manually.'); return; }
-  if(incomplete.length){ alert('Analysis blocked: '+incomplete.length+' row(s) still need review. Complete the Station, Observation type and Reading fields, or remove rows that are not survey observations.'); return; }
-  if(!confirm('Have you checked EVERY station, BS/IS/FS type, reading and chainage against the original photo/PDF? The app cannot verify OCR accuracy. Continue with the reviewed entries?')) return;
-  var serial=scanExtractRows.map(function(r,i){return (i+1)+'. '+r.station+' | '+r.type+' | '+r.reading+' m | Chainage: '+(r.chainage||'NOT PROVIDED')+' | Source text: '+r.source;}).join('\n');
+  if(incomplete.length){ alert('Analysis blocked: '+incomplete.length+' row(s) still need review. Select BS, IS or FS and enter a valid non-negative reading. Station names and chainages may be left blank if they are not shown in the original field book.'); return; }
+  if(!confirm('Have you checked EVERY observation type and reading against the original photo/PDF? Station names and chainages may be blank if they are absent from the source. The app cannot verify OCR accuracy. Continue with the reviewed entries?')) return;
+  var serial=scanExtractRows.map(function(r,i){return (i+1)+'. '+(String(r.station||'').trim()||('Row '+(i+1)+' (station not stated)'))+' | '+String(r.type).trim().toUpperCase()+' | '+String(r.reading).trim()+' m | Chainage: '+(String(r.chainage||'').trim()||'NOT PROVIDED')+' | Source text: '+(r.source||'Not recorded');}).join('\n');
   var prompt='Analyse ONLY this user-reviewed field-book transcription. The user has checked the visible entries against the source. Do not infer missing rows, instrument setups, or alternating BS/IS/FS sequence. First show a table with Station, Observation, Reading, Chainage and Status; then explain what can and cannot be calculated. Ask for starting RL, known closing RL and lecturer/project tolerance if needed. If the observation sequence or change points are not explicit, stop and ask rather than calculate.\n\n'+serial;
   show('AI'); runConversationalAI(prompt);
 }
