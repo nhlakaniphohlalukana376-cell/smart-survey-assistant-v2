@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/sitemap.xml
+
+Sitemap: https://nhlakaniphohlalukana376-cell.github.io/smart-survey-assistant-v2/sitemap.xml
