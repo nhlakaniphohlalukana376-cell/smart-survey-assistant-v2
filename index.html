@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Smart Survey Assistant V2 - refreshed deployment -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -319,6 +318,63 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 .aiGroundingSources a{color:#245b9a;text-decoration:underline;overflow-wrap:anywhere}
 .googleSearchSuggestions{margin-top:10px;font-size:12px;overflow-wrap:anywhere}
 
+/* ===== AI CHAT: clean ChatGPT-style layout (v23) ===== */
+.aiShell{display:flex;flex-direction:column;height:calc(100dvh - 64px);min-height:560px;max-width:860px;margin:0 auto;background:#fff;border:1px solid #dfe7ef;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,48,70,.07)}
+.aiTopBar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e6edf3;background:#fff;position:relative;z-index:30}
+.aiTopTitle{flex:1;min-width:0;text-align:center;line-height:1.2}
+.aiTopTitle strong{display:block;font-size:16px;color:#122f47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiTopTitle span{display:block;font-size:11px;color:#71879a;margin-top:2px}
+.aiIconBtn{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:#eef3f8;color:#173a5b;font-size:20px;cursor:pointer}
+.aiMenuWrap{position:relative;flex:0 0 auto}
+.aiDropdown,.aiAttachMenu{position:absolute;z-index:60;width:min(280px,82vw);background:#fff;border:1px solid #dfe7ef;border-radius:14px;box-shadow:0 16px 40px rgba(15,42,68,.18);padding:6px}
+.aiDropdown{right:0;top:calc(100% + 8px)}
+.aiAttachMenu{left:0;bottom:calc(100% + 8px)}
+.aiDropdown button,.aiAttachMenu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:10px;font-size:14px;color:#1c3a52;cursor:pointer}
+.aiDropdown button:hover,.aiAttachMenu button:hover{background:#f1f6fb}
+.aiDropdown .aiDanger{color:#b42318}
+.aiToggleRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;font-size:14px;color:#1c3a52;cursor:pointer}
+.aiToggleRow:hover{background:#f1f6fb}
+.aiToggleRow input{width:20px;height:20px;flex:0 0 auto}
+#panelAI #chat{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;padding:16px 14px 8px!important;background:#fff!important;border:0!important}
+#panelAI .msg{max-width:92%;width:fit-content;padding:10px 13px!important;margin:8px 0;border-radius:16px!important;line-height:1.6;overflow-wrap:anywhere}
+#panelAI .msg.user{margin-left:auto;background:#174a70!important;color:#fff;text-align:left;border-bottom-right-radius:5px!important}
+#panelAI .msg.ai{background:transparent!important;border:0!important;box-shadow:none!important;border-bottom-left-radius:5px!important}
+#panelAI .msg.ai:first-child{background:#f1f6fb!important}
+.aiSuggestions{flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none}
+.aiSuggestions::-webkit-scrollbar{display:none}
+.aiSuggestions button{flex:0 0 auto;border:1px solid #d7e2ec;background:#fff;color:#24435a;border-radius:999px;padding:9px 13px;font-size:13px;cursor:pointer}
+.aiSuggestions button:hover{background:#f1f6fb}
+#panelAI .lecturePanel{flex:0 1 auto;max-height:52%;overflow-y:auto;margin:10px;border-radius:14px}
+.aiPanelHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.aiCloseBtn{width:32px;height:32px;flex:0 0 32px;border:0;border-radius:50%;background:#eef3f8;color:#35536a;cursor:pointer;font-size:14px}
+.scanHelp{flex:0 1 auto;max-height:32dvh;overflow-y:auto;margin:0 10px 8px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d58b;border-radius:14px;font-size:13px;line-height:1.55}
+.scanHelp p{margin:8px 0 0}
+.scanReview{flex:0 1 auto;max-height:46dvh;overflow-y:auto;margin:0 10px 8px;padding:12px;background:#f8fafc;border:1px solid #dfe7ef;border-radius:16px}
+.scanReviewTop{display:flex;gap:12px;align-items:flex-start}
+#panelAI #scanPreview{width:74px;height:74px;max-width:74px;max-height:74px;object-fit:cover;border-radius:12px;margin:0;flex:0 0 74px}
+.scanReviewMain{flex:1;min-width:0}
+#scanStatus{margin-top:5px;line-height:1.45}
+#scanVisionMeta{margin-top:4px;line-height:1.45;color:#5b7185}
+.scanActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scanActions .action,.scanActions .sec{margin:0!important}
+#scanVisionBtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.scanVerify{font-size:11px;color:#71879a;margin-top:8px}
+#panelAI .scanTextBox{margin-top:12px;background:#fff}
+#panelAI .chatComposer{flex:0 0 auto;height:auto!important;border-top:1px solid #ccd8e5!important;position:relative;margin:0 10px;padding:6px!important;border:1px solid #ccd8e5;border-radius:26px;background:#fff;box-shadow:0 8px 22px rgba(24,58,88,.08)}
+#panelAI .chatInputRow{display:flex;align-items:flex-end;gap:6px}
+#panelAI .chatInput{flex:1;min-width:0;font-family:inherit;min-height:40px!important;max-height:140px!important;height:40px;padding:10px 4px!important;font-size:16px!important;line-height:20px!important;background:transparent!important;border:0!important;resize:none!important}
+#panelAI .chatToolButton,#panelAI .chatSendButton{width:40px;height:40px;flex:0 0 40px}
+#panelAI .chatSendButton{background:#174a70}
+.aiWebBadge{display:inline-flex;align-items:center;gap:7px;margin:2px 4px 6px;padding:5px 6px 5px 10px;border-radius:999px;background:#e8f1fa;color:#174a70;font-size:12px;font-weight:700}
+.aiWebBadge button{border:0;background:transparent;color:#174a70;cursor:pointer;padding:2px 5px}
+.aiDisclaimer{flex:0 0 auto;text-align:center;font-size:11px;color:#8a9cae;padding:7px 14px max(9px,env(safe-area-inset-bottom))}
+@media(max-width:900px){
+  body.ai-mode .sidebar{display:none!important}
+  body.ai-mode .layout{display:block;min-height:0}
+  body.ai-mode .main{padding:0!important;max-width:none}
+  body.ai-mode .aiShell{height:100dvh;min-height:0;max-width:none;border:0;border-radius:0;box-shadow:none}
+}
+
 </style>
 </head>
 <body>
@@ -548,11 +604,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 </div>
 
 <div id="panelAI" style="display:none">
-<div class="card aiHero"><h2 style="margin:0"> AI SURVEY ASSISTANT</h2><p class="small" style="margin:8px 0 12px">Your surveying tutor for calculations, field checks and step-by-step explanations.</p>
-<button class="sec" onclick="show('MENU')">← Main Menu</button> <button class="action" onclick="testAI()">Ask AI</button>
-</div>
-<div class="card lecturePanel">
-  <h3 style="margin:0">AI Lecture Mode</h3>
+<div class="aiShell">
+  <header class="aiTopBar">
+    <button class="aiIconBtn" type="button" onclick="show('MENU')" aria-label="Back to main menu" title="Main menu">←</button>
+    <div class="aiTopTitle"><strong>Smart Survey Assistant</strong><span>Tutor · Checker · Calculator</span></div>
+    <div class="aiMenuWrap">
+      <button class="aiIconBtn" type="button" onclick="toggleAiMenu(event)" aria-label="More options" title="More options">⋯</button>
+      <div id="aiTopMenu" class="aiDropdown" style="display:none" onclick="event.stopPropagation()">
+        <button type="button" onclick="toggleLecturePanel();closeAiMenus()">🎓 Lecture Mode / Generate test</button>
+        <button type="button" onclick="toggleScanHelp();closeAiMenus()">ℹ️ How photo &amp; OCR works</button>
+        <button type="button" onclick="testAI();closeAiMenus()">Test AI connection</button>
+        <button type="button" class="aiDanger" onclick="clearChat();closeAiMenus()">Clear chat</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="lecturePanel" class="card lecturePanel" style="display:none">
+  <div class="aiPanelHead"><h3 style="margin:0">AI Lecture Mode</h3><button class="aiCloseBtn" type="button" onclick="toggleLecturePanel()" aria-label="Close lecture mode">✕</button></div>
   <p class="small">Use the assistant as a surveying lecturer. Generate a structured test and a separate memorandum with marks allocated to each step.</p>
   <div class="lectureGrid">
     <label>Teaching role<select id="aiTeachingRole" class="top"><option value="lecturer">Lecturer — teach and explain</option><option value="tutor">Tutor — guide step by step</option><option value="examiner">Examiner — assess and mark</option></select></label>
@@ -566,31 +634,57 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
   <div id="lectureAssessmentOutput" class="lectureOutput" style="display:none"></div>
   <div class="small">Assessment note: generated papers are practice material, not official DUT or professional examination papers. Confirm course outcomes, prescribed methods and lecturer instructions before use.</div>
 </div>
-<div class="aiWorkspace">
-<div class="card aiChatCard">
-<h3 style="margin:0 0 8px">Conversation</h3>
-<div id="chat" class="chatBox"><div class="msg ai">Hi! I can help with surveying calculations and act as your tutor. Ask me a question, paste field-book data, add a document, or take a photo of your work.</div></div>
-<div class="aiComposer chatComposer">
-<input type="file" id="scanFile" accept="image/*,.pdf,.png,.jpg,.jpeg" onchange="handleScanFile(this)" style="display:none">
-<input type="file" id="cameraFile" accept="image/*" capture="environment" onchange="handleScanFile(this)" style="display:none">
-<div class="chatInputRow">
-<button class="chatToolButton" type="button" onclick="document.getElementById('scanFile').click()" title="Add document or photo">+</button>
-<button class="chatToolButton" type="button" onclick="document.getElementById('cameraFile').click()" title="Take photo"></button>
-<textarea id="aiInput" class="chatInput" rows="1" placeholder="Message Smart Survey Assistant..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAI();}"></textarea>
-<button class="chatSendButton" type="button" onclick="askAI()" title="Send message">↑</button>
-</div>
-<div class="chatComposerOptions">
-<label class="small"><input type="checkbox" id="onlineResearch"> Allow live web search</label>
-<button class="sec" type="button" onclick="clearChat()">Clear chat</button>
-</div>
-<div id="scanStatus" class="small"></div>
-<img id="scanPreview">
-<div id="scanVisionPanel" class="scanReviewNote"><b>AI Vision:</b> Upload or take a JPG/PNG/WEBP photo, then use the button below to analyse the original image. The AI will only extract possible field-book entries; it will not calculate. Verify every cell against the photo.
-<br><button id="scanVisionBtn" class="action" type="button" onclick="analyzeScanWithVision()" disabled> Analyse original photo with AI Vision</button>
-<div id="scanVisionMeta" class="small" style="margin-top:8px"></div></div>
-<div class="scanReviewNote"><b>Scanner limitation:</b> Browser OCR/PDF text extraction is not the same as AI vision. OCR cannot reliably interpret handwritten entries, table borders or column positions. It will not calculate from unverified scan text. Confirm all extracted values manually.</div><div id="scanTextBox" class="calcBox" style="display:block"><b>Text read from the file:</b><p class="small">OCR is text recognition only. It does not understand table layout reliably. The app will not calculate from raw scan text. Extract labelled rows below, correct them against the image, and confirm every row first.</p><textarea id="scannedTextEdit"></textarea><br><button id="scanExtractBtn" class="action" onclick="extractScannedFieldBook()"> Extract field-book rows</button> <button class="sec" onclick="askAIFromScan()">Review extracted rows (no auto-calculation)</button><div id="scanTableBox" style="display:none;margin-top:12px"><div class="scanReviewNote"><b>Review before sending:</b> OCR can confuse digits (for example 1.542 and 1.452) or lose table columns. Only explicitly labelled BS/IS/FS readings are auto-classified. Unclear rows stay marked for review; the scanner will not guess their observation type.</div><div id="scanRowsTable" class="scanExtractWrap"></div><button class="action" onclick="askAIFromReviewedTable()"> Ask AI to analyse reviewed table</button></div></div>
-</div>
-</div>
+
+  <div id="chat" class="chatBox"><div class="msg ai">Hi! I can help with surveying calculations and act as your tutor. Ask me a question, paste field-book data, add a document, or take a photo of your work.</div></div>
+
+  <div id="aiSuggestions" class="aiSuggestions">
+    <button type="button" onclick="quickAI('Explain Rise and Fall step by step with a simple example')">Explain Rise &amp; Fall</button>
+    <button type="button" onclick="quickAI('Explain Height of Collimation step by step with a simple example')">Explain HI method</button>
+    <button type="button" onclick="quickAI('How do I check a field book with Circle Left and Circle Right?')">Check CL / CR field book</button>
+    <button type="button" onclick="quickAI('Explain traverse bearing and distance calculations step by step')">Traverse help</button>
+  </div>
+
+  <div id="scanVisionPanel" class="scanHelp" style="display:none">
+    <div class="aiPanelHead"><b>How photo &amp; OCR works</b><button class="aiCloseBtn" type="button" onclick="toggleScanHelp()" aria-label="Close help">✕</button></div>
+    <p><b>AI Vision:</b> Upload or take a JPG/PNG/WEBP photo, then tap Analyse photo with AI Vision. The AI will only extract possible field-book entries; it will not calculate. Verify every cell against the photo.</p>
+    <p><b>Scanner limitation:</b> Browser OCR/PDF text extraction is not the same as AI vision. OCR cannot reliably interpret handwritten entries, table borders or column positions. It will not calculate from unverified scan text. Confirm all extracted values manually.</p>
+  </div>
+
+  <div id="scanReview" class="scanReview" style="display:none">
+    <div class="scanReviewTop">
+      <img id="scanPreview" alt="Uploaded photo preview">
+      <div class="scanReviewMain">
+        <div class="aiPanelHead"><b>Photo / document added</b><button class="aiCloseBtn" type="button" onclick="closeScanReview()" aria-label="Remove photo or document">✕</button></div>
+        <div id="scanStatus" class="small"></div>
+        <div id="scanVisionMeta" class="small"></div>
+        <div class="scanActions">
+          <button id="scanVisionBtn" class="action" type="button" onclick="analyzeScanWithVision()" disabled>Analyse photo with AI Vision</button>
+          <button class="sec" type="button" onclick="toggleScanText()">View extracted text</button>
+        </div>
+        <div class="scanVerify">Verify every cell against the photo. AI Vision extracts only, it does not calculate.</div>
+      </div>
+    </div>
+    <div id="scanTextBox" class="calcBox scanTextBox" style="display:none"><b>Text read from the file:</b><p class="small">OCR is text recognition only. It does not understand table layout reliably. The app will not calculate from raw scan text. Extract labelled rows below, correct them against the image, and confirm every row first.</p><textarea id="scannedTextEdit"></textarea><br><button id="scanExtractBtn" class="action" onclick="extractScannedFieldBook()"> Extract field-book rows</button> <button class="sec" onclick="askAIFromScan()">Review extracted rows (no auto-calculation)</button><div id="scanTableBox" style="display:none;margin-top:12px"><div class="scanReviewNote"><b>Review before sending:</b> OCR can confuse digits (for example 1.542 and 1.452) or lose table columns. Only explicitly labelled BS/IS/FS readings are auto-classified. Unclear rows stay marked for review; the scanner will not guess their observation type.</div><div id="scanRowsTable" class="scanExtractWrap"></div><button class="action" onclick="askAIFromReviewedTable()"> Ask AI to analyse reviewed table</button></div></div>
+  </div>
+
+  <div class="aiComposer chatComposer">
+    <input type="file" id="scanFile" accept="image/*,.pdf,.png,.jpg,.jpeg" onchange="handleScanFile(this)" style="display:none">
+    <input type="file" id="cameraFile" accept="image/*" capture="environment" onchange="handleScanFile(this)" style="display:none">
+    <div id="aiAttachMenu" class="aiAttachMenu" style="display:none" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeAiMenus();document.getElementById('cameraFile').click()">📷 Take photo</button>
+      <button type="button" onclick="closeAiMenus();document.getElementById('scanFile').click()">📎 Upload photo / PDF</button>
+      <button type="button" onclick="toggleLecturePanel();closeAiMenus()">🎓 Lecture Mode</button>
+      <label class="aiToggleRow"><span>🌐 Allow live web search</span><input type="checkbox" id="onlineResearch" onchange="updateWebBadge()"></label>
+      <button type="button" onclick="toggleScanHelp();closeAiMenus()">ℹ️ How photo &amp; OCR works</button>
+    </div>
+    <div id="aiWebBadge" class="aiWebBadge" style="display:none"><span>🌐 Web search on</span><button type="button" onclick="turnOffWeb()" aria-label="Turn off web search">✕</button></div>
+    <div class="chatInputRow">
+      <button class="chatToolButton" type="button" onclick="toggleAttachMenu(event)" title="Add photo, document or options" aria-label="Add photo, document or options">+</button>
+      <textarea id="aiInput" class="chatInput" rows="1" placeholder="Ask Smart Survey Assistant" aria-label="Message Smart Survey Assistant" oninput="autoGrowAiInput(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAI();}"></textarea>
+      <button id="aiSendBtn" class="chatSendButton" type="button" onclick="askAI()" title="Send message" aria-label="Send message">↑</button>
+    </div>
+  </div>
+  <div class="aiDisclaimer">Check every reading against your field book before you calculate.</div>
 </div>
 </div>
 
@@ -1060,6 +1154,7 @@ function appendGroundingSources(messageNode, sources, searchEntryPoint){
   }
 }
 async function runConversationalAI(raw){
+  var sug=document.getElementById('aiSuggestions'); if(sug) sug.style.display='none';
   var message=(raw||'').trim();
   if(!message) return;
   var roleEl=document.getElementById('aiTeachingRole');
@@ -1151,7 +1246,7 @@ function generateLectureAssessment(){
   var el=document.getElementById('lectureAssessmentOutput');el.style.display='block';el.textContent=out;el.classList.add('lecturePrint');
 }
 function printLectureAssessment(){var el=document.getElementById('lectureAssessmentOutput');if(!el||el.style.display==='none'){alert('Generate a test and memorandum first.');return;}window.print();}
-function askAI(){ var inp=document.getElementById('aiInput'); var q=inp.value.trim(); if(!q){ addChat('(empty)', 'Please type a question or paste your book.'); return; } inp.value=''; runConversationalAI(q); }
+function askAI(){ var inp=document.getElementById('aiInput'); var q=inp.value.trim(); if(!q){ inp.focus(); return; } inp.value=''; inp.style.height='40px'; runConversationalAI(q); }
 function quickAI(q){ show('AI'); document.getElementById('aiInput').value=q; setTimeout(function(){ document.getElementById('aiInput').value=''; runConversationalAI(q); }, 50); }
 function testAI(){ show('AI'); runConversationalAI('Test AI'); }
 function trySolve(){ quickAI('Starting RL 100.000\nBS = 1.250\nFS = 2.150\nBS = 1.100\nFS = 0.800'); }
@@ -1159,7 +1254,7 @@ function tryCheck(){ quickAI('BM1 1.250\nTP1 2.150\nTP2 1.200\nTP3 2.450'); }
 function tryImpossible(){ quickAI('BS = 1.250\nFS = 5.800'); }
 function tryTraverse(){ quickAI('Traverse: A to B Bearing 45-20-30 Distance 120.5\nB to C Bearing 90-10-00 Distance 85.2\nC to A Bearing 200-00-00 Distance 150.0'); }
 function tryCoord(){ quickAI('Coordinates: A (100, 200) B (150, 260) - Find Distance and Bearing'); }
-function clearChat(){ document.getElementById('chat').innerHTML='<div class="msg ai">Hi! I can help with surveying calculations and act as your tutor. Ask me a question, paste field-book data, add a document, or take a photo.</div>'; aiConversation=[]; }
+function clearChat(){ document.getElementById('chat').innerHTML='<div class="msg ai">Hi! I can help with surveying calculations and act as your tutor. Ask me a question, paste field-book data, add a document, or take a photo of your work.</div>'; aiConversation=[]; var sug=document.getElementById('aiSuggestions'); if(sug) sug.style.display='flex'; var inp=document.getElementById('aiInput'); if(inp){ inp.value=''; inp.style.height='40px'; } }
 function askAIWithContext(page){ if(page==='FB') calcFB(); if(page==='HI') calcLev('HI'); if(page==='RF') calcLev('RF'); show('AI'); setTimeout(function(){ runConversationalAI('Why did this error occur? Explain my error'); }, 100); }
 
 // ---------- SCAN PHOTO / PDF ----------
@@ -1305,11 +1400,11 @@ function handleScanFile(input){
   if(visionBtn) visionBtn.disabled=true;
   if(visionMeta) visionMeta.innerText='';
   // Keep the extraction controls visible while OCR runs; do not hide them behind recognition completion.
-  if(scanBox) scanBox.style.display='block';
+  if(scanBox) scanBox.style.display='none'; if(window.showScanReview) showScanReview(false);
   if(scanEdit) scanEdit.value='';
   if(extractBtn) extractBtn.disabled=false;
   var tableBox=document.getElementById('scanTableBox'); if(tableBox) tableBox.style.display='none';
-  status.innerText="Reading "+file.name+" ... The extraction controls are shown below. Wait for OCR text, then extract the rows.";
+  status.innerText="Reading "+file.name+" ...";
   if(file.type.indexOf('pdf')>=0 || file.name.toLowerCase().indexOf('.pdf')>=0){
     preview.style.display='none';
     var reader=new FileReader();
@@ -1324,7 +1419,7 @@ function handleScanFile(input){
             Promise.all(promises).then(function(pages){
               scannedText=pages.join("\n");
               document.getElementById('scannedTextEdit').value=scannedText.slice(0,4000);
-              document.getElementById('scanTextBox').style.display='block';
+              if(window.showScanReview) showScanReview(true);
               var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false;
               status.innerText="PDF text extracted from "+pdf.numPages+" page(s). This is not verified field-book data. Click 'Extract field-book rows', then review every cell against the PDF before analysis. Scanned/image-only PDF pages may produce no text.";
             });
@@ -1353,7 +1448,7 @@ function handleScanFile(input){
     });
     var url=URL.createObjectURL(file);
     preview.src=url; preview.style.display='block';
-    status.innerText="Reading visible text only. AI Vision can also inspect the original photo using the button below. Keep this page open.";
+    status.innerText="Photo added. Tap Analyse photo with AI Vision, or wait for OCR text.";
     if(typeof Tesseract!=='undefined'){
       enhanceScanImage(file).then(function(enhancedUrl){
         preview.src=enhancedUrl;
@@ -1365,13 +1460,13 @@ function handleScanFile(input){
       }).then(function(res){
         scannedText=res.data.text||"";
         document.getElementById('scannedTextEdit').value=scannedText.slice(0,4000);
-        document.getElementById('scanTextBox').style.display='block';
+        if(window.showScanReview) showScanReview(false);
         var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false;
-        status.innerText="OCR text extracted. This is NOT a verified field-book table. Click 'Extract field-book rows'; check station names, column headings and every reading against the photo. No calculation will be made from raw OCR text.";
-      }).catch(function(err){ var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false; status.innerText="OCR failed: "+err.message+". The controls remain available: type or paste the readings into the text box, then click Extract field-book rows."; });
+        status.innerText="OCR text ready. Tap View extracted text to check it, or Analyse photo with AI Vision. No calculation will be made from raw OCR text.";
+      }).catch(function(err){ var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false; if(window.showScanReview) showScanReview(true); status.innerText="OCR failed: "+err.message+". Type or paste the readings into the text box, then tap Extract field-book rows."; });
     } else {
       var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false;
-      status.innerText="OCR library not loaded. Type or paste the readings into the text box, then click Extract field-book rows.";
+      if(window.showScanReview) showScanReview(true); status.innerText="OCR library not loaded. Type or paste the readings into the text box, then tap Extract field-book rows.";
     }
   }
 }
@@ -1427,6 +1522,7 @@ async function analyzeScanWithVision(){
       scanExtractRows.push({station:'',type:'REVIEW',reading:'',chainage:'',source:'AI Vision could not confidently extract labelled BS/IS/FS observations. Enter rows manually from the original photo.',review:true});
     }
     renderScanExtractTable();
+    if(window.showScanReview) showScanReview(true);
     var tableBox=document.getElementById('scanTableBox'); if(tableBox) tableBox.style.display='block';
     var headings=Array.isArray(analysis.headings)?analysis.headings.join(', '):(analysis.headings||'Not identified');
     var warnings=Array.isArray(analysis.warnings)?analysis.warnings.join(' • '):(analysis.warnings||'None returned');
@@ -1443,7 +1539,7 @@ async function analyzeScanWithVision(){
 function useSampleScan(){
   scannedText="Starting RL 100.000\nBM1 BS 1.542\nTP1 FS 1.452\nTP2 BS 1.823 FS 1.612\nBM B FS 1.385\nKnown RL 100.042";
   document.getElementById('scannedTextEdit').value=scannedText;
-  document.getElementById('scanTextBox').style.display='block';
+  if(window.showScanReview) showScanReview(true);
   var eb=document.getElementById('scanExtractBtn'); if(eb) eb.disabled=false;
   document.getElementById('scanStatus').innerText="Sample scanned text loaded. Click Ask AI About This Scanned Text.";
   document.getElementById('aiInput').value=scannedText;
@@ -1469,6 +1565,7 @@ function extractScannedFieldBook(){
     scanExtractRows.push({station:'',type:'REVIEW',reading:'',chainage:'',source:'No explicitly labelled BS/IS/FS readings were recognised. OCR text is too unclear or the table columns were not preserved. Enter the field-book rows manually from the original photo.',review:true});
   }
   renderScanExtractTable();
+  if(window.showScanReview) showScanReview(true);
   document.getElementById('scanTableBox').style.display='block';
   var status=document.getElementById('scanStatus');
   if(status) status.innerText=(scanExtractRows.length===1 && scanExtractRows[0].type==='REVIEW' && !scanExtractRows[0].reading)
@@ -1507,7 +1604,7 @@ function askAIFromReviewedTable(){
   if(!confirm('Have you checked EVERY observation type and reading against the original photo/PDF? Station names and chainages may be blank if they are absent from the source. The app cannot verify OCR accuracy. Continue with the reviewed entries?')) return;
   var serial=scanExtractRows.map(function(r,i){return (i+1)+'. '+(String(r.station||'').trim()||('Row '+(i+1)+' (station not stated)'))+' | '+String(r.type).trim().toUpperCase()+' | '+String(r.reading).trim()+' m | Chainage: '+(String(r.chainage||'').trim()||'NOT PROVIDED')+' | Source text: '+(r.source||'Not recorded');}).join('\n');
   var prompt='Analyse ONLY this user-reviewed field-book transcription. The user has checked the visible entries against the source. Do not infer missing rows, instrument setups, or alternating BS/IS/FS sequence. First show a table with Station, Observation, Reading, Chainage and Status; then explain what can and cannot be calculated. Ask for starting RL, known closing RL and lecturer/project tolerance if needed. If the observation sequence or change points are not explicit, stop and ask rather than calculate.\n\n'+serial;
-  show('AI'); runConversationalAI(prompt);
+  show('AI'); var sr=document.getElementById('scanReview'); if(sr) sr.style.display='none'; runConversationalAI(prompt);
 }
 function askAIFromScan(){
   var txt=(document.getElementById('scannedTextEdit')&&document.getElementById('scannedTextEdit').value.trim()) || scannedText;
@@ -1633,7 +1730,7 @@ function recommendInstrument(){
 
 // ---------- APP LOGIC (FB / HI / RF / PAPERS) ----------
 let fbData=[{stn:'A', cl:'', cr:''},{stn:'B', cl:'', cr:''},{stn:'C', cl:'', cr:''},{stn:'D - Close', cl:'', cr:''}];
-function show(mode){ ['MENU','AI','FEEDBACK','FB','HI','RF','EX','PAPER','CAL','PROJ','LEARNING','NOTES','FORMULAS','COORDCONV','STANDARDS','EQUIPMENT'].forEach(function(m){ var btn=document.getElementById('btn'+m); if(btn) btn.className = m===mode?'active':(m==='AI'?'aiBtn':''); var panel=document.getElementById('panel'+m); if(panel) panel.style.display = m===mode?'block':'none'; }); if(mode==='FB') renderFB(); if(mode==='HI') renderLev('HI'); if(mode==='RF') renderLev('RF'); if(mode==='PAPER') renderPapers(); if(mode==='NOTES') renderLearningNotes(); if(mode==='CAL'){ renderTrav(); renderArea(); calcTrav(); } if(mode==='PROJ') renderProjects(); if(typeof gtag==='function'){ gtag('event','screen_view',{app_section:mode, page_title:'Smart Survey Assistant - '+mode}); } }
+function show(mode){ document.body.classList.toggle('ai-mode',mode==='AI'); if(mode==='AI') window.scrollTo(0,0); ['MENU','AI','FEEDBACK','FB','HI','RF','EX','PAPER','CAL','PROJ','LEARNING','NOTES','FORMULAS','COORDCONV','STANDARDS','EQUIPMENT'].forEach(function(m){ var btn=document.getElementById('btn'+m); if(btn) btn.className = m===mode?'active':(m==='AI'?'aiBtn':''); var panel=document.getElementById('panel'+m); if(panel) panel.style.display = m===mode?'block':'none'; }); if(mode==='FB') renderFB(); if(mode==='HI') renderLev('HI'); if(mode==='RF') renderLev('RF'); if(mode==='PAPER') renderPapers(); if(mode==='NOTES') renderLearningNotes(); if(mode==='CAL'){ renderTrav(); renderArea(); calcTrav(); } if(mode==='PROJ') renderProjects(); if(typeof gtag==='function'){ gtag('event','screen_view',{app_section:mode, page_title:'Smart Survey Assistant - '+mode}); } }
 
 // ---------- PAST PAPERS PDF UPLOAD ----------
 var paperPdfText="";
@@ -2676,7 +2773,7 @@ renderLearningNotes();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    var designVersion='smart-survey-design-v24';
+    var designVersion='smart-survey-design-v23';
     if(localStorage.getItem('smartSurveyDesignVersion')!==designVersion){
       localStorage.setItem('smartSurveyDesignVersion',designVersion);
       Promise.all([
@@ -2689,7 +2786,7 @@ if ('serviceWorker' in navigator) {
       ]).finally(function(){ location.reload(); });
       return;
     }
-    navigator.serviceWorker.register('sw.js?v=24').then(function(registration){
+    navigator.serviceWorker.register('sw.js?v=23').then(function(registration){
       if(registration.update) registration.update();
       console.log('SW ok');
     }).catch(function(){});
@@ -2739,8 +2836,73 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
-</body>
-</html>
+<script>
+/* AI chat menus and cards: show/hide only, no calculation logic here */
+function closeAiMenus(){
+  var a=document.getElementById('aiTopMenu'); if(a) a.style.display='none';
+  var b=document.getElementById('aiAttachMenu'); if(b) b.style.display='none';
+}
+function toggleAiMenu(event){
+  if(event) event.stopPropagation();
+  var m=document.getElementById('aiTopMenu'); if(!m) return;
+  var open=m.style.display!=='none';
+  closeAiMenus();
+  m.style.display=open?'none':'block';
+}
+function toggleAttachMenu(event){
+  if(event) event.stopPropagation();
+  var m=document.getElementById('aiAttachMenu'); if(!m) return;
+  var open=m.style.display!=='none';
+  closeAiMenus();
+  m.style.display=open?'none':'block';
+}
+document.addEventListener('click',function(){ closeAiMenus(); });
+function toggleLecturePanel(){
+  var p=document.getElementById('lecturePanel'); if(!p) return;
+  p.style.display=(p.style.display==='none')?'block':'none';
+}
+function toggleScanHelp(){
+  var p=document.getElementById('scanVisionPanel'); if(!p) return;
+  p.style.display=(p.style.display==='none')?'block':'none';
+}
+function showScanReview(openText){
+  var r=document.getElementById('scanReview'); if(r) r.style.display='block';
+  var b=document.getElementById('scanTextBox'); if(b) b.style.display=openText?'block':'none';
+}
+function toggleScanText(){
+  var b=document.getElementById('scanTextBox'); if(!b) return;
+  var r=document.getElementById('scanReview'); if(r) r.style.display='block';
+  b.style.display=(b.style.display==='none')?'block':'none';
+}
+function closeScanReview(){
+  var r=document.getElementById('scanReview'); if(r) r.style.display='none';
+  var b=document.getElementById('scanTextBox'); if(b) b.style.display='none';
+  var tb=document.getElementById('scanTableBox'); if(tb) tb.style.display='none';
+  var p=document.getElementById('scanPreview'); if(p){ p.removeAttribute('src'); p.style.display='none'; }
+  var s=document.getElementById('scanStatus'); if(s) s.innerText='';
+  var m=document.getElementById('scanVisionMeta'); if(m) m.innerText='';
+  var v=document.getElementById('scanVisionBtn'); if(v) v.disabled=true;
+  var f1=document.getElementById('scanFile'); if(f1) f1.value='';
+  var f2=document.getElementById('cameraFile'); if(f2) f2.value='';
+  if(typeof scanImageDataUrl!=='undefined') scanImageDataUrl='';
+}
+function autoGrowAiInput(el){
+  if(!el) return;
+  el.style.height='40px';
+  el.style.height=Math.min(el.scrollHeight,140)+'px';
+}
+function updateWebBadge(){
+  var box=document.getElementById('onlineResearch');
+  var badge=document.getElementById('aiWebBadge');
+  if(badge) badge.style.display=(box&&box.checked)?'inline-flex':'none';
+}
+function turnOffWeb(){
+  var box=document.getElementById('onlineResearch');
+  if(box) box.checked=false;
+  updateWebBadge();
+}
+</script>
 
+</body>
 </html>
 
