@@ -20,12 +20,12 @@
 <meta name="description" content="Smart Survey Intelligence for civil engineering students and surveyors. Explore levelling calculators, HI and Rise & Fall methods, field-book review, traverse computations and surveying practice.">
 <meta name="keywords" content="surveying calculator, levelling calculator, height of instrument, rise and fall method, surveying field book, civil engineering surveying, traverse calculation, survey assistant">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://nhlakaniphohlalukana376-cell.github.io/smart-survey-assistant-v2/">
+<link rel="canonical" href="https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Smart Survey Intelligence">
 <meta property="og:title" content="Smart Survey Assistant™ | Survey Intelligence Platform">
 <meta property="og:description" content="Practical surveying tools for levelling, field-book review, traverse computations and civil engineering surveying practice.">
-<meta property="og:url" content="https://nhlakaniphohlalukana376-cell.github.io/smart-survey-assistant-v2/">
+<meta property="og:url" content="https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Smart Survey Assistant™ | Survey Intelligence Platform">
 <meta name="twitter:description" content="Surveying calculators, levelling tools and field-book review in one platform.">
@@ -37,7 +37,7 @@
   "alternateName": "Smart Survey Intelligence",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
-  "url": "https://nhlakaniphohlalukana376-cell.github.io/smart-survey-assistant-v2/",
+  "url": "https://nhlakaniphohlalukana376-cell.github.io/smartsurveyassistant/",
   "description": "A web-based surveying learning and calculation platform featuring levelling methods, field-book review and traverse computations.",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ZAR"}
 }
@@ -311,6 +311,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 .lectureOutput h4{margin:0 0 8px}
 @media print{body *{visibility:hidden!important}.lecturePrint,.lecturePrint *{visibility:visible!important}.lecturePrint{position:absolute;left:0;top:0;width:100%;background:white!important}}
 
+
+.aiGroundingSources{margin-top:12px;padding:10px 12px;border:1px solid #dbe5ef;border-radius:10px;background:#f8fafc;font-size:13px}
+.aiGroundingSources strong{display:block;margin-bottom:5px;color:#173a5b}
+.aiGroundingSources ul{margin:4px 0 0;padding-left:18px}
+.aiGroundingSources a{color:#245b9a;text-decoration:underline;overflow-wrap:anywhere}
+.googleSearchSuggestions{margin-top:10px;font-size:12px;overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -568,7 +575,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 <div class="chatInputRow">
 <button class="chatToolButton" type="button" onclick="document.getElementById('scanFile').click()" title="Add document or photo">+</button>
 <button class="chatToolButton" type="button" onclick="document.getElementById('cameraFile').click()" title="Take photo"></button>
-<textarea id="aiInput" class="chatInput" rows="1" placeholder="Message the surveying assistant..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAI();}"></textarea>
+<textarea id="aiInput" class="chatInput" rows="1" placeholder="Message Smart Survey Assistant..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAI();}"></textarea>
 <button class="chatSendButton" type="button" onclick="askAI()" title="Send message">↑</button>
 </div>
 <div class="chatComposerOptions">
@@ -600,7 +607,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 <!-- HI -->
 <div id="panelHI" style="display:none">
 <div class="card"><h2 style="margin:0">HEIGHT OF COLLIMATION <button class="sec" onclick="show('MENU')">← Main Menu</button> <button class="action" onclick="askAIWithContext('HI')"> Ask AI</button></h2>
-<b>Start RL:</b> <input id="startRL_HI" class="top" type="number" step="0.001" placeholder="e.g. 100.000"> <span class="small">Tables start blank — type your own readings. Or tap Load Example.</span><br><div class="small" style="background:#eff6ff;padding:9px;border-radius:7px;margin:8px 0"><b>Change Point (CP) entry:</b> You can enter FS and BS on the same CP row, or use two consecutive rows with the same CP name: first FS, then BS. Example: CP 1 / FS 1.452, followed by CP 1 / BS 1.823. Keep the CP name exactly the same in both rows. Do not enter an IS on a CP row. For adjustment, enter cumulative chainage (m) for each ground point; both rows for the same CP must use the same chainage.</div><b>Known Closing:</b> <input id="closeRL_HI" class="top" type="number" step="0.001" placeholder="Known closing"> <b>K km:</b> <input id="kHI" class="top" type="number" step="0.001" placeholder="K km"> <b>Allowable tolerance (mm):</b> <input id="tolFactorHI" class="top" type="number" step="0.1" placeholder="Not supplied"> <span class="small">Leave blank if your lecturer has not given a tolerance. The app will calculate misclosure but will not label closure PASS/FAIL.</span></div>
+<b>Start RL:</b> <input id="startRL_HI" class="top" type="number" step="0.001" placeholder="e.g. 100.000"> <span class="small">Tables start blank — type your own readings. Or tap Load Example.</span><br><div class="small" style="background:#eff6ff;padding:9px;border-radius:7px;margin:8px 0"><b>Change Point (CP) entry:</b> You can enter FS and BS on the same CP row, or use two consecutive rows with the same CP name: first FS, then BS. Example: CP 1 / FS 1.452, followed by CP 1 / BS 1.823. Keep the CP name exactly the same in both rows. Do not enter an IS on a CP row. For adjustment, enter cumulative chainage (m) for each ground point; both rows for the same CP must use the same chainage.</div><span class="small" style="display:block;margin:6px 0">The calculator automatically calculates the <b>Calculated Closing RL</b> from the final HI − FS. Enter a <b>Known Closing RL</b> only if you have a closing benchmark value and want the app to calculate misclosure and check closure.</span><b>Known Closing RL (optional):</b> <input id="closeRL_HI" class="top" type="number" step="0.001" placeholder="Enter control RL for misclosure"> <b>K km:</b> <input id="kHI" class="top" type="number" step="0.001" placeholder="K km"> <b>Allowable tolerance (mm):</b> <input id="tolFactorHI" class="top" type="number" step="0.1" placeholder="Not supplied"> <span class="small">Leave blank if your lecturer has not given a tolerance. The app will calculate misclosure but will not label closure PASS/FAIL.</span></div>
 <div class="card"><div class="levTableScroll"><table class="levTable"><thead><tr><th>Stn</th><th>BS</th><th>IS</th><th>FS</th><th>HI</th><th>RL</th><th>Chainage (m)</th><th>Adj (m)</th><th>ADJ LEVEL (m)</th><th>Remarks</th></tr></thead><tbody id="hiBody"></tbody></table></div><button class="action" onclick="addLevRow('HI')">+ Add Station</button><button class="sec" onclick="loadLevGood('HI')">Load GOOD</button><button class="sec" onclick="loadLevBlunder('HI')">Load BLUNDER</button></div>
 <div class="card"><button class="action" onclick="calcLev('HI')">CALCULATE HI</button> <button class="sec" onclick="copyLevReport('HI')"> Copy Complete HI Report</button> <button class="sec" onclick="saveQuickProject('HI Levelling')"> Save Project</button><div id="verdictHI"></div><div id="detailsHI" class="small"></div><div id="errorHI" class="errorBox"><h3> LECTURER'S ERROR INVESTIGATION</h3><ul id="errorHIList"></ul></div><div id="okHI" class="okBox"><b> No error.</b></div></div>
 <div class="card"><h3 style="margin:0"> CHECK — BELOW HI</h3><div id="checkHI" class="calcBox">Click CALCULATE.</div></div>
@@ -610,7 +617,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(35,101,143,.14);b
 <!-- RF -->
 <div id="panelRF" style="display:none">
 <div class="card"><h2 style="margin:0">RISE &amp; FALL <button class="sec" onclick="show('MENU')">← Main Menu</button> <button class="action" onclick="askAIWithContext('RF')"> Ask AI</button></h2>
-<b>Start RL:</b> <input id="startRL_RF" class="top" type="number" step="0.001" placeholder="e.g. 100.000"> <span class="small">Tables start blank — type your own readings. Or tap Load Example.</span><br><div class="small" style="background:#eff6ff;padding:9px;border-radius:7px;margin:8px 0"><b>Chainage:</b> Enter cumulative distance (m) for every occupied ground-point row. Start at 0.000 m; chainage must not decrease. For a split CP, enter the same chainage on its FS and BS rows.</div><b>Known Closing:</b> <input id="closeRL_RF" class="top" type="number" step="0.001" placeholder="Known closing"> <b>K km:</b> <input id="kRF" class="top" type="number" step="0.001" placeholder="K km"> <b>Allowable tolerance (mm):</b> <input id="tolFactorRF" class="top" type="number" step="0.1" placeholder="Not supplied"> <span class="small">Leave blank if your lecturer has not given a tolerance.</span><br><span class="small">At a change point, FS and the following BS refer to the same point: carry the RL forward and start the next setup; do not calculate a Rise or Fall between those two readings.</span></div>
+<b>Start RL:</b> <input id="startRL_RF" class="top" type="number" step="0.001" placeholder="e.g. 100.000"> <span class="small">Tables start blank — type your own readings. Or tap Load Example.</span><br><div class="small" style="background:#eff6ff;padding:9px;border-radius:7px;margin:8px 0"><b>Chainage:</b> Enter cumulative distance (m) for every occupied ground-point row. Start at 0.000 m; chainage must not decrease. For a split CP, enter the same chainage on its FS and BS rows.</div><span class="small" style="display:block;margin:6px 0">The calculator automatically calculates the <b>Calculated Closing RL</b> from the Rise &amp; Fall reductions. Enter a <b>Known Closing RL</b> only if you have a closing benchmark value and want the app to calculate misclosure and check closure.</span><b>Known Closing RL (optional):</b> <input id="closeRL_RF" class="top" type="number" step="0.001" placeholder="Enter control RL for misclosure"> <b>K km:</b> <input id="kRF" class="top" type="number" step="0.001" placeholder="K km"> <b>Allowable tolerance (mm):</b> <input id="tolFactorRF" class="top" type="number" step="0.1" placeholder="Not supplied"> <span class="small">Leave blank if your lecturer has not given a tolerance.</span><br><span class="small">At a change point, FS and the following BS refer to the same point: carry the RL forward and start the next setup; do not calculate a Rise or Fall between those two readings.</span></div>
 <div class="card"><div class="levTableScroll"><table class="levTable"><thead><tr><th>Stn</th><th>BS</th><th>IS</th><th>FS</th><th>Rise</th><th>Fall</th><th>RL</th><th>Chainage (m)</th><th>Adj (m)</th><th>ADJ LEVEL (m)</th></tr></thead><tbody id="rfBody"></tbody></table></div><button class="action" onclick="addLevRow('RF')">+ Add Station</button><button class="sec" onclick="loadLevGood('RF')">Load GOOD</button><button class="sec" onclick="loadLevBlunder('RF')">Load BLUNDER</button></div>
 <div class="card"><button class="action" onclick="calcLev('RF')">CALCULATE RISE &amp; FALL</button> <button class="sec" onclick="copyLevReport('RF')"> Copy Complete Rise &amp; Fall Report</button> <button class="sec" onclick="saveQuickProject('Rise & Fall')"> Save Project</button><div id="verdictRF"></div><div id="detailsRF" class="small"></div><div id="errorRF" class="errorBox"><h3> WHERE IS THE ERROR? — Lecturer 5-Point</h3><ul id="errorRFList"></ul><div id="errorRFDetail" class="small"></div></div><div id="okRF" class="okBox"><b> No error.</b></div></div>
 <div class="card"><h3 style="margin:0"> CHECK — BELOW Rise &amp; Fall</h3><div id="checkRF" class="calcBox">Click CALCULATE.</div></div>
@@ -1014,107 +1021,91 @@ function makeConversationalQuery(raw){
 }
 function shouldSearchOnline(raw){
   var box=document.getElementById('onlineResearch');
-  var text=(raw||'').trim();
-  if(!navigator.onLine || (box && !box.checked) || text.length<12) return false;
-  if(/(?:what|which|how)\s+(?:can|could|do|does)\s+(?:you|it|the assistant)\b|what are you (?:able to )?help|what do you (?:help|do)|(?:features|capabilities|services|ability)\b/i.test(text)) return false;
-  if(/^(?:hi|hello|hey|thanks|thank you)\b/i.test(text)) return false;
-  if(/https?:\/\//i.test(text)) return /\b(?:survey|levell|benchmark|traverse|tacheometry|theodolite|datum|coordinate|cadastral|geodetic|field book)\b/i.test(text);
-  if(/starting\s*rl|bs\s*=|fs\s*=|bearing.*distance|coordinates.*\(/i.test(text)) return false;
-  var surveyContext=/\b(?:levell(?:ing|ed)|benchmark|traverse|traversing|tacheometry|stadia|theodolite|total station|survey(?:ing|or|ors)?|datum|coordinates?|field book|rise and fall|collimation|setting out|geodetic|cadastral|topographic|leica|trimble|topcon|gnss|rtk|prism|survey equipment|instrument setup|instrument accuracy)\b/i.test(text);
-  // When the user explicitly enables live search, search every substantive surveying question,
-  // not only questions containing words such as latest/current. Keep unrelated topics out.
-  return surveyContext;
+  return !!(navigator.onLine && box && box.checked && (raw||'').trim().length>=12);
 }
-async function fetchOnlineInfo(query){
-  var direct=(query.match(/https?:\/\/[^\s]+/)||[null])[0];
-  var response;
-  function isRelevantSurveyText(text){
-    if(!text) return false;
-    var lower=text.toLowerCase();
-    return /\b(?:levell(?:ing|ed)|benchmark|bench mark|rise and fall|height of collimation|field book|traverse|traversing|tacheometry|stadia|theodolite|total station|coordinate reference|cadastral|geodetic|topographic|contour|chainage|backsight|foresight|intermediate sight|change point|civil engineering|survey control|surveying|surveyors?|datum|misclosure|setting out|earthwork|differential levelling|profile levelling|cross-section levelling)\b/i.test(lower);
+function appendGroundingSources(messageNode, sources, searchEntryPoint){
+  if(!messageNode) return;
+  if(Array.isArray(sources) && sources.length){
+    var wrap=document.createElement('div');
+    wrap.className='aiGroundingSources';
+    var heading=document.createElement('strong');
+    heading.textContent='Sources';
+    wrap.appendChild(heading);
+    var list=document.createElement('ul');
+    sources.slice(0,8).forEach(function(source){
+      if(!source || typeof source.uri!=='string') return;
+      try{
+        var parsed=new URL(source.uri);
+        if(parsed.protocol!=='https:' && parsed.protocol!=='http:') return;
+        var li=document.createElement('li');
+        var link=document.createElement('a');
+        link.href=parsed.href;
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.textContent=source.title||parsed.hostname;
+        li.appendChild(link);
+        list.appendChild(li);
+      }catch(e){}
+    });
+    if(list.children.length){wrap.appendChild(list);messageNode.appendChild(wrap);}
   }
-  try{
-    if(direct){
-      var cleanUrl=direct.replace(/[),.;]+$/,'');
-      response=await fetch('https://r.jina.ai/http://'+cleanUrl.replace(/^https?:\/\//i,''),{headers:{'Accept':'text/plain'}});
-    } else {
-      var searchText=query.replace(/Previous conversation:[\s\S]*?Follow-up question:\s*/i,'').replace(/\n/g,' ').trim();
-      response=await fetch('https://api.duckduckgo.com/?format=json&no_html=1&skip_disambig=1&q='+encodeURIComponent(searchText+' surveying'),{headers:{'Accept':'application/json'}});
-    }
-    if(!response.ok) throw new Error('Online search returned '+response.status);
-    var text='';
-    if(direct){
-      text=await response.text();
-      text=text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-    } else {
-      var data=await response.json();
-      var parts=[];
-      if(data.AbstractText && isRelevantSurveyText(data.AbstractText)){
-        parts.push(data.Heading+': '+data.AbstractText);
-        if(data.AbstractURL) parts.push('Source: '+data.AbstractURL);
-      }
-      if(data.RelatedTopics){
-        data.RelatedTopics.forEach(function(topic){
-          var topicItems=topic.Topics?topic.Topics:[topic];
-          topicItems.forEach(function(item){
-            if(item.Text && isRelevantSurveyText(item.Text)) parts.push(item.Text);
-          });
-          if(parts.length>=6) return;
-        });
-      }
-      text=parts.join('\n');
-    }
-    if(text.length<80) throw new Error('No useful online text found');
-    return text.slice(0,5000);
-  }catch(e){
-    try{
-      var title=encodeURIComponent(query.replace(/Previous conversation:[\s\S]*?Follow-up question:\s*/i,'').replace(/[^\w\s-]/g,' ').trim());
-      var wiki=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+title+'&format=json&origin=*');
-      if(!wiki.ok) return '';
-      var data=await wiki.json();
-      var results=(data.query&&data.query.search)||[];
-      if(!results.length) return '';
-      return results.slice(0,5).map(function(r){
-        var extract=r.title+': '+(r.snippet||'').replace(/<[^>]+>/g,' ');
-        return isRelevantSurveyText(extract)?extract:'';
-      }).filter(Boolean).slice(0,3).join('\n');
-    }catch(fallback){ return ''; }
+  // Google provides this HTML as its required Search suggestions entry point.
+  // It is only inserted when returned by Google's own grounding response.
+  if(typeof searchEntryPoint==='string' && searchEntryPoint){
+    var suggestion=document.createElement('div');
+    suggestion.className='googleSearchSuggestions';
+    suggestion.innerHTML=searchEntryPoint;
+    messageNode.appendChild(suggestion);
   }
 }
 async function runConversationalAI(raw){
-  var query=makeConversationalQuery(raw);
+  var message=(raw||'').trim();
+  if(!message) return;
   var roleEl=document.getElementById('aiTeachingRole');
   var role=roleEl?roleEl.value:'lecturer';
-  var local=aiAnswer(raw);
-  if(role==='lecturer' && !/^\s*I DON'T KNOW THE ANSWER/i.test(local)) local='LECTURER MODE — Explanation, method and checks\n\n'+local;
-  if(role==='examiner' && !/^\s*I DON'T KNOW THE ANSWER/i.test(local)) local='EXAMINER MODE — Assessment and marking focus\n\n'+local+'\n\nMARKING FOCUS: Award marks for the correct method, substitutions, units, arithmetic checks and a clear conclusion. Do not assume a tolerance that was not supplied.';
-  if(role==='tutor' && !/^\s*I DON'T KNOW THE ANSWER/i.test(local)) local='TUTOR MODE — Step-by-step guidance\n\n'+local;
-  if(!shouldSearchOnline(query)){
-    addChat(raw,local);
-    return;
-  }
-  addUserChat(raw);
-  addAssistantOnly(' Searching public online sources for current and supporting information...');
-  var online=await fetchOnlineInfo(query);
-  var answer=local;
-  var localUnknown=/^\s*I DON'T KNOW THE ANSWER WITH ENOUGH CONFIDENCE/i.test(local);
-  if(online){
-    var relevant=online.slice(0,2200);
-    if(localUnknown){
-      answer='I DO NOT HAVE ENOUGH VERIFIED INFORMATION TO GIVE A DEFINITIVE ANSWER.\n\nThe following relevant online material was found. Treat it as source material to review, not as a confirmed answer. Check the original source, date, jurisdiction and applicable project or lecturer requirements.\n\nONLINE INFORMATION EXTRACT:\n'+relevant;
-    }else{
-      answer+=' \n\n ONLINE INFORMATION EXTRACT:\n'+relevant+'\n\nThe extract is limited to material relevant to surveying. Check the original source, date, jurisdiction and lecturer/project requirements before relying on it.';
+  var webSearch=shouldSearchOnline(message);
+  var history=[];
+  aiConversation.slice(-6).forEach(function(turn){
+    if(turn.user) history.push({role:'user',text:String(turn.user).slice(0,5000)});
+    if(turn.assistant) history.push({role:'model',text:String(turn.assistant).slice(0,5000)});
+  });
+
+  addUserChat(message);
+  var waiting=document.createElement('div');
+  waiting.className='msg ai';
+  waiting.textContent=webSearch?'Thinking and searching Google for sources…':'Thinking…';
+  var chat=document.getElementById('chat');
+  chat.appendChild(waiting);
+  chat.scrollTop=chat.scrollHeight;
+
+  try{
+    var response=await fetch('https://smart-survey-vision.nhlakaniphohlalukana376.workers.dev/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        message:message,
+        history:history,
+        role:role,
+        webSearch:webSearch
+      })
+    });
+    var data=await response.json();
+    if(!response.ok || !data.success){
+      throw new Error(data.error||data.details||('Request failed ('+response.status+')'));
     }
-  }else{
-    if(localUnknown){
-      answer+='\n\nLIVE SEARCH RESULT: No sufficiently relevant and useful online information was verified. I cannot answer this reliably. Try a more specific question or provide a trusted source document.';
-    }else{
-      answer+=' \n\n LIVE SEARCH LIMITATION: I could not verify additional relevant information online. The answer above comes from the app knowledge base and may not include current standards or manufacturer updates.';
-    }
+    waiting.textContent='';
+    renderAIAnswer(waiting,data.answer||'I could not produce an answer.');
+    appendGroundingSources(waiting,data.sources,data.searchEntryPoint);
+    aiConversation.push({user:message,assistant:data.answer||''});
+    if(aiConversation.length>12) aiConversation.shift();
+  }catch(error){
+    waiting.textContent='I could not connect to the online AI service. '+(error.message||'Please try again.');
+    var help=document.createElement('div');
+    help.className='small';
+    help.textContent='Check that the Cloudflare Worker is deployed, its GEMINI_API_KEY secret is configured, and the /chat endpoint is available. Your existing field-book image scanner uses the separate /analyze endpoint.';
+    waiting.appendChild(help);
   }
-  addAssistantOnly(answer);
-  aiConversation.push({user:raw,assistant:answer});
-  if(aiConversation.length>12) aiConversation.shift();
+  chat.scrollTop=chat.scrollHeight;
 }
 function generateLectureAssessment(){
   var topic=document.getElementById('lectureTopic').value;
@@ -2216,7 +2207,7 @@ function calcLev(which){
   var suffix=isHI?'HI':'RF';
   document.getElementById('verdict'+suffix).innerText=closureReady?(closurePass?'CLOSURE PASS':'CLOSURE FAIL — See investigation'):(closureDataReady?'MISCLOSURE CALCULATED — TOLERANCE NOT PROVIDED':'CALCULATIONS COMPLETE — closure pending');
   document.getElementById('verdict'+suffix).style.color=closureReady?(closurePass?'green':'red'):'#b45309';
-  document.getElementById('details'+suffix).innerText='Calculated closing RL '+last.toFixed(3)+' | Arithmetic '+(arithPass?'PASS':'FAIL')+(closureDataReady?' | Misclosure '+mis.toFixed(1)+' mm':' | Enter known closing RL to calculate misclosure')+(closureReady?' | Allowable '+allow.toFixed(1)+' mm':(closureDataReady?' | No lecturer-provided tolerance entered; closure cannot be classified.':''));
+  document.getElementById('details'+suffix).innerText='CALCULATED CLOSING RL (from final FS): '+last.toFixed(3)+' m | Arithmetic '+(arithPass?'PASS':'FAIL')+(closureDataReady?' | Misclosure '+mis.toFixed(1)+' mm':' | Known closing RL not entered — misclosure/closure assessment pending')+(closureReady?' | Allowable '+allow.toFixed(1)+' mm':(closureDataReady?' | No lecturer-provided tolerance entered; closure cannot be classified.':''));
   var checkHtml='';
   if(isHI){
     checkHtml='<b>HEIGHT OF COLLIMATION METHOD</b><br>HI = RL + BS; RL = HI − IS/FS.<br><b>ΣBS:</b> '+sumBS.toFixed(3)+' &nbsp; <b>ΣFS:</b> '+sumFS.toFixed(3)+' &nbsp; <b>ΣBS−ΣFS:</b> '+(sumBS-sumFS).toFixed(3)+'<br><b>Last RL − First RL:</b> '+(last-start).toFixed(3)+' — '+(arithPass?'ARITHMETIC PASS':'ARITHMETIC FAIL')+'<br>';
@@ -2257,12 +2248,12 @@ function calcLev(which){
     if(zeroMisclosure&&!toleranceReady) checkHtml+=' Misclosure is 0.0 mm, so all corrections are 0.000 m. Tolerance has not been supplied; closure acceptance remains NOT ASSESSED.';
     else checkHtml+=' Closure is within the entered allowable tolerance ('+allow.toFixed(1)+' mm).';
   } else {
-    var adjustmentReason=chainageIssues.length?chainageIssues.join(' '):(!closureDataReady?'Enter the known closing RL to calculate misclosure.':(!arithPass?'Arithmetic checks must pass before adjustment.':(!toleranceReady&&!zeroMisclosure?'Enter the allowable tolerance supplied by your lecturer before adjusting a non-zero misclosure.':(!closurePass?'Misclosure is outside the entered tolerance; investigate readings before adjustment.':'Check cumulative chainages.'))));
+    var adjustmentReason=chainageIssues.length?chainageIssues.join(' '):(!closureDataReady?'Known closing RL is not entered. The calculated closing RL is available, but misclosure and any closing adjustment require a known closing benchmark RL.':(!arithPass?'Arithmetic checks must pass before adjustment.':(!toleranceReady&&!zeroMisclosure?'Enter the allowable tolerance supplied by your lecturer before adjusting a non-zero misclosure.':(!closurePass?'Misclosure is outside the entered tolerance; investigate readings before adjustment.':'Check cumulative chainages.'))));
     checkHtml+='Adjustment NOT applied: '+adjustmentReason;
   }
   checkHtml+='<br><b>Rise/Fall arithmetic:</b> '+(isHI?'N/A (HI method)':'ΣRise−ΣFall = Last RL−First RL: '+(Math.abs((sumRise-sumFall)-(last-start))<0.001?'PASS':'FAIL'))+'<br><b>BS/FS independent check:</b> ΣBS−ΣFS = '+(sumBS-sumFS).toFixed(3)+' m; Last RL−First RL = '+(last-start).toFixed(3)+' m — '+(bsfsPass?'PASS':'FAIL')+'.<br><b>Overall arithmetic check:</b> '+(arithPass?'PASS':'FAIL')+'.';
   if(closureDataReady){checkHtml+='<br><b>Misclosure:</b> '+mis.toFixed(1)+' mm (calculated closing RL − known closing RL).'; if(closureReady){checkHtml+='<br><b>Allowable tolerance:</b> '+allow.toFixed(1)+' mm (entered by user from lecturer/project instructions).<br><b>Closure:</b> '+(closurePass?'PASS':'FAIL')+'.';}else{checkHtml+='<br><b>Allowable tolerance:</b> NOT PROVIDED.<br><b>Closure assessment:</b> NOT ASSESSED — no pass/fail judgement can be made without the prescribed tolerance.';}}
-  else checkHtml+='<br><b>Closure:</b> PENDING — enter the known closing RL.';
+  else checkHtml+='<br><b>Calculated closing RL:</b> '+last.toFixed(3)+' m (automatically calculated from the observations).<br><b>Closure comparison:</b> PENDING — enter the known closing benchmark RL only if one is available.';
   checkHtml+='<br><b>Adjustment status:</b> '+(adjustmentApplied?'APPLIED — adjusted levels are displayed in the table.':'NOT APPLIED — see the adjustment explanation above.');
   if(adjustmentApplied){var finalAdj=toNum(rows[entries[entries.length-1].sourceIndex].querySelector('.adjLevelCell').innerText);checkHtml+='<br><b>Final adjusted RL check:</b> '+finalAdj.toFixed(3)+' m vs known '+known.toFixed(3)+' m — '+(Math.abs(finalAdj-known)<0.001?'PASS':'CHECK');}
   document.getElementById('check'+suffix).innerHTML=checkHtml;
